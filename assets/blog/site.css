@@ -51,8 +51,9 @@ button,input{font:inherit;color:inherit}
 button{background:none;border:none;padding:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--tangerine);outline-offset:5px;border-radius:3px}
 #main:focus{outline:0}
-.wrap{width:min(1064px,88%);margin-inline:auto}
-.narrow{max-width:760px;margin:auto}
+.wrap{width:min(1280px,90%);margin-inline:auto}
+.narrow{--column:864px;max-width:var(--column);margin:auto}
+.narrow.archive{max-width:1000px}
 .page{padding:58px 0 50px}
 .page>h1{margin:0 0 26px}
 main{flex:1 0 auto}
@@ -102,13 +103,13 @@ main{flex:1 0 auto}
   padding:34px 1% 37px 0;border-bottom:1px solid var(--line);
   display:flex;align-items:center;justify-content:space-between;gap:20px
 }
-.hero h1{font-size:clamp(34px,3.6vw,48px);font-family:var(--serif);font-weight:700;line-height:1.3;letter-spacing:-.045em}
+.hero h1{font-size:clamp(34px,3.6vw,52px);font-family:var(--serif);font-weight:700;line-height:1.3;letter-spacing:-.045em}
 .hero h1 span{position:relative;display:inline-block;letter-spacing:-.027em;font-size:1.065em}
 .hero h1 span svg{position:absolute;color:var(--tangerine);left:-1%;bottom:-.04em;width:103%;height:.23em;overflow:visible}
 .hero p{font-size:clamp(16px,1.45vw,18px);color:var(--secondary);line-height:1.8;letter-spacing:.018em;margin:21px 0}
 .hero-art{display:block}
-.hero .hero-art{width:40%;max-width:418px}
-.home-grid{display:grid;grid-template-columns:minmax(0,1fr) 29.7%;gap:8%;padding-top:42px}
+.hero .hero-art{width:40%;max-width:480px}
+.home-grid{display:grid;grid-template-columns:minmax(0,1fr) min(28%,350px);gap:7%;padding-top:42px}
 .section-line,.more,.section-line h2,.work-name,.work-links,.work-links a{display:flex;align-items:center}
 .section-line{justify-content:space-between;gap:12px;margin-bottom:26px}
 .section-line h2{gap:11px}
@@ -180,6 +181,12 @@ time{font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:.02em}
 .prose ul,.prose ol{padding-inline-start:1.5em}
 .prose li::marker{color:var(--tag)}
 .prose pre,.note-text pre{white-space:pre;overflow:auto;font:15px/1.7 var(--mono);padding:1em;background:var(--dim);border-radius:10px}
+/* Allow slides, equations and code to extend past the text measure. */
+@media(min-width:960px) {
+  .solo .prose > :is(pre,p:has(>img),p:has(math[display=block]),span:has(math[display=block])){
+    display:block;margin-inline:calc(var(--column) / 2 - min(520px,45vw));
+  }
+}
 .prose img{display:block;margin:1.2em auto;border-radius:7px}
 .js .prose img:not(.hero-art),.js .note-text img{cursor:zoom-in}
 .katex{font-size:1.08em}
@@ -237,7 +244,6 @@ dialog::backdrop{background:rgb(26 21 18 / .42);backdrop-filter:blur(4px)}
 
 /* Compact viewports */
 @media(max-width:1050px){
-  .wrap{width:90%}
   .home-grid{gap:6%;grid-template-columns:minmax(0,1fr) 30%}
   .note-text{font-size:16px}
   .work-name{gap:8px}
