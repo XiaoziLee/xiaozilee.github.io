@@ -19,9 +19,12 @@ section: home
       <div class="timeline">{% for entry in thoughts limit:3 %}{% include note.html entry=entry %}{% endfor %}</div>
     </section>
     {% endif %}
-    <section class="latest">
+    <section class="latest" id="recent" data-catalog="home" tabindex="-1">
       {% include section.html title='最近文章' icon='pen' url='/articles/' %}
-      {% for entry in readings limit:7 %}{% include reading.html entry=entry brief=true %}{% endfor %}
+      <div data-results>
+        {% for entry in readings limit:site.readings_per_page %}{% include reading.html entry=entry brief=true %}{% endfor %}
+      </div>
+      {% include pagination.html %}
     </section>
   </div>
   <aside class="browse">
@@ -33,7 +36,7 @@ section: home
     {% endfor %}</section>
     <section><h2>按年份</h2>
     {% for year in years %}
-      <a href="{{ '/articles/' | relative_url }}#year-{{ year.name }}">{{ year.name }}<span>{{ year.items.size }}</span></a>
+      <a href="{{ '/articles/' | relative_url }}?year={{ year.name }}">{{ year.name }}<span>{{ year.items.size }}</span></a>
     {% endfor %}</section>
   </aside>
 </div>

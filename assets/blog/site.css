@@ -61,6 +61,7 @@ main{flex:1 0 auto}
   stroke-linecap:round;stroke-linejoin:round;stroke-width:1.85;vertical-align:middle
 }
 .skip{position:fixed;left:12px;top:-60px;background:var(--ink);color:var(--paper);padding:8px 14px;z-index:4}
+.skip:not(:focus){clip-path:inset(50%)}
 .skip:focus{top:10px}
 [hidden],:root:not(.js) .js-only{display:none!important}
 
@@ -380,4 +381,44 @@ dialog::backdrop{background:rgb(26 21 18 / .42);backdrop-filter:blur(4px)}
   .comments form,.comments .join button{width:100%;justify-content:center}
   .signed-in{gap:7px;overflow-wrap:anywhere}.signed-in button{flex:none}
   .comments .comment-heading{flex-wrap:wrap}.comment-box{padding:15px}
+}
+
+/* Article pagination */
+[data-catalog]{scroll-margin-top:18px}
+[data-catalog]:focus{outline:none}
+.archive h1 [data-total]{font-size:15px;color:var(--muted);margin-left:7px;font-weight:400;letter-spacing:0}
+.archive-title{display:flex;align-items:center;justify-content:space-between;margin:0 0 24px}
+.archive-title select{background:var(--panel);color:var(--secondary);border:1px solid var(--line);border-radius:8px;font:inherit;font-size:14px;min-height:36px;padding:0 8px;cursor:pointer}
+.archive .filters{margin-bottom:34px}
+.no-readings{padding:30px 0;color:var(--muted)}
+.pagination nav,.page-numbers{display:flex;align-items:center}
+.pagination nav{border-top:1px solid var(--line);padding-top:19px;margin-top:6px;justify-content:space-between;font-size:15px;color:var(--secondary);font-variant-numeric:tabular-nums}
+.pagination a,.pagination span{display:inline-flex;align-items:center;justify-content:center;min-height:40px;white-space:nowrap}
+.pagination a:hover,.page-status button{color:var(--link)}
+.page-numbers{gap:5px}
+.page-number{width:40px;border-radius:50%}
+.page-number:hover{background:var(--dim)}
+.page-number[aria-current]{color:var(--paper);background:var(--ink);font-weight:600}
+.pagination [aria-disabled]{color:var(--muted);opacity:.55}
+.page-status:not(:empty),.more-readings{padding:15px 0;color:var(--secondary)}
+.more-readings>summary{cursor:pointer}
+.more-readings p{margin:12px 0}
+@media(max-width:730px){
+  .archive-title{margin-bottom:18px}
+  .archive-title h1{font-size:30px}
+  .archive .filters{gap:5px;margin-bottom:25px}
+  .archive .filters button{padding:6px clamp(6px,calc(7vw - 19px),10px)}
+  .pagination nav{font-size:14px;padding-top:15px}
+  .page-number{width:36px}
+  .pagination .page-number{min-height:36px}
+  .page-numbers{gap:4px}
+}
+@media(max-width:425px){
+  .page-numbers{gap:2px}
+  .pagination .page-number{min-height:32px;width:32px}
+  .pagination nav{font-size:13px}
+}
+@media(max-width:360px){
+  .page-numbers:has(:nth-child(5)){gap:0}
+  .page-numbers:has(:nth-child(5)) .page-number{width:28px;min-height:28px}
 }

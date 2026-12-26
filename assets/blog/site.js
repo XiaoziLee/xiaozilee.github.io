@@ -36,9 +36,9 @@ for (const button of all('[data-copy]')) {
   });
 }
 
-// Topic links work across pages and with the browser's back and forward history.
+// The short-note timeline has tag filters but no article pages.
 const filters = all('[data-filter]');
-if (filters.length) {
+if (filters.length && !$('[data-catalog]')) {
   function applyFilter() {
     const topic = new URLSearchParams(location.search).get('topic');
     const selected = filters.find(button => button.dataset.filter === topic) || filters[0];
@@ -46,7 +46,6 @@ if (filters.length) {
     for (const item of all('[data-item]')) {
       item.hidden = !!selected.dataset.filter && !item.dataset.topics.split('|').includes(selected.dataset.filter);
     }
-    for (const year of all('.year')) year.hidden = !$('.reading:not([hidden])', year);
   }
   for (const button of filters) {
     button.addEventListener('click', () => {
@@ -60,6 +59,18 @@ if (filters.length) {
   }
   addEventListener('popstate', applyFilter);
   applyFilter();
+}
+
+// Same-site referrers preserve the exact archive, including topic, year and page.
+const returnLink = $('[data-back-to-list]');
+if (returnLink && document.referrer) {
+  const from = new URL(document.referrer);
+  const archive = new URL(returnLink.href).pathname;
+  const home = new URL($('.brand').href).pathname;
+  if (from.origin === location.origin && [archive, home].includes(from.pathname)) {
+    returnLink.href = from.pathname + from.search + (from.pathname === home ? '#recent' : '');
+    returnLink.textContent = from.pathname === home ? '← 返回首页' : '← 返回文章列表';
+  }
 }
 
 const modal = $('#search');

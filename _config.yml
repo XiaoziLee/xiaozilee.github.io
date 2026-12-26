@@ -1,6 +1,7 @@
 title: XiaoziLee
 description: XiaoziLee 的个人文章和碎碎念。
 lang: zh-CN
+readings_per_page: 5
 timezone: Asia/Shanghai
 baseurl: ""
 url: "https://xiaozilee.github.io"

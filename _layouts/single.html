@@ -5,7 +5,7 @@ layout: default
 {% assign filename = page.path | split: '/' | last %}
 {% assign topic = page.topic | default: site.data.reading[filename].topic | default: '随笔' %}
 <article class="narrow page solo">
-  <a class="back" href="{{ '/articles/' | relative_url }}">← 全部文章</a>
+  <a class="back" data-back-to-list href="{{ '/articles/' | relative_url }}">← 全部文章</a>
   <h1>{{ page.title | strip | escape }}</h1>
   <div class="entry-meta">
     <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%Y.%m.%d' }}</time>
