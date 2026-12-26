@@ -19,7 +19,7 @@
     document.documentElement.classList.add('js');
     try { if (localStorage.getItem('lee-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}
   </script>
-  <link rel="stylesheet" href="{{ '/assets/blog/site.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/blog/site.css' | relative_url }}?v={{ site.github.build_revision | default: '2' | slice: 0, 8 }}">
   {% if page.math %}
     <script defer src="{{ '/assets/blog/math/katex.min.js' | relative_url }}"></script>
     <script defer src="{{ '/assets/blog/math/auto-render.min.js' | relative_url }}"></script>

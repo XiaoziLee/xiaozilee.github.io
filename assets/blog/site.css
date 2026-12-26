@@ -51,7 +51,7 @@ button,input{font:inherit;color:inherit}
 button{background:none;border:none;padding:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--tangerine);outline-offset:5px;border-radius:3px}
 #main:focus{outline:0}
-.wrap{width:min(1280px,90%);margin-inline:auto}
+.wrap{width:min(1280px,94%);margin-inline:auto}
 .narrow{--column:864px;max-width:var(--column);margin:auto}
 .narrow.archive{max-width:1000px}
 .page{padding:58px 0 50px}
@@ -109,7 +109,10 @@ main{flex:1 0 auto}
 .hero p{font-size:clamp(16px,1.45vw,18px);color:var(--secondary);line-height:1.8;letter-spacing:.018em;margin:21px 0}
 .hero-art{display:block}
 .hero .hero-art{width:40%;max-width:480px}
-.home-grid{display:grid;grid-template-columns:minmax(0,1fr) min(28%,350px);gap:7%;padding-top:42px}
+.home-grid{
+  display:grid;grid-template-columns:minmax(0,1fr) clamp(180px,calc(36% - 110px),350px);
+  gap:clamp(36px,calc(10% - 38px),90px);padding-top:42px
+}
 .section-line,.more,.section-line h2,.work-name,.work-links,.work-links a{display:flex;align-items:center}
 .section-line{justify-content:space-between;gap:12px;margin-bottom:26px}
 .section-line h2{gap:11px}
@@ -182,9 +185,9 @@ time{font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:.02em}
 .prose li::marker{color:var(--tag)}
 .prose pre,.note-text pre{white-space:pre;overflow:auto;font:15px/1.7 var(--mono);padding:1em;background:var(--dim);border-radius:10px}
 /* Allow slides, equations and code to extend past the text measure. */
-@media(min-width:960px) {
+@media(min-width:920px) {
   .solo .prose > :is(pre,p:has(>img),p:has(math[display=block]),span:has(math[display=block])){
-    display:block;margin-inline:calc(var(--column) / 2 - min(520px,45vw));
+    display:block;margin-inline:calc(var(--column) / 2 - min(520px,47vw));
   }
 }
 .prose img{display:block;margin:1.2em auto;border-radius:7px}
@@ -244,7 +247,6 @@ dialog::backdrop{background:rgb(26 21 18 / .42);backdrop-filter:blur(4px)}
 
 /* Compact viewports */
 @media(max-width:1050px){
-  .home-grid{gap:6%;grid-template-columns:minmax(0,1fr) 30%}
   .note-text{font-size:16px}
   .work-name{gap:8px}
   .hero .hero-art{width:39%}
@@ -256,7 +258,6 @@ dialog::backdrop{background:rgb(26 21 18 / .42);backdrop-filter:blur(4px)}
   .hero h1{font-size:33px}
   .hero p{max-width:21em;font-size:16px;margin:15px 0}
   .work-grid{gap:40px 24px}
-  .home-grid{gap:5%;grid-template-columns:minmax(0,1fr) 31%}
   .entry{padding-left:20px}
   .work-name h3{font-size:16px}
   .work-name span{font-size:13px}
