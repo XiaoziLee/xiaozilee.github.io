@@ -1,0 +1,29 @@
+---
+import type { Entry } from '../lib/catalog';
+import Icon from './Icon.astro';
+interface Props { thread: NonNullable<Entry['discussion']> }
+const { thread } = Astro.props;
+const url = 'https://github.com/XiaoziLee/xiaozilee.github.io/discussions/' + thread.number;
+const date = new Intl.DateTimeFormat('zh-CN', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Shanghai' });
+---
+<section class="comments github-thread" id="comments" aria-labelledby="comment-title">
+  <div class="comment-heading">
+    <h2 id="comment-title">评论 <span>{thread.count}</span></h2>
+    <a class="reply" href={url} rel="noopener" target="_blank"><Icon name="github" />前往 GitHub 评论</a>
+  </div>
+  {thread.count === 0 && <p class="comment-status">还没有评论，登录 GitHub 后可以写下你的想法。</p>}
+  {thread.comments.length > 0 && <ol class="comment-list">
+    {thread.comments.map(comment =>
+      <li>
+        <div>
+          <a href={'https://github.com/' + encodeURIComponent(comment.login)} rel="nofollow ugc noopener" target="_blank">@{comment.login}</a>
+          {comment.owner && <small>博主</small>}
+          <time datetime={comment.created}>{date.format(new Date(comment.created))}</time>
+          {comment.replies > 0 && <small>{comment.replies} 条回复</small>}
+        </div>
+        <p>{comment.body}</p>
+      </li>
+    )}
+  </ol>}
+  {thread.count > 0 && <a class="all-comments" href={url} target="_blank" rel="noopener">在 GitHub 查看全部评论和回复 ↗</a>}
+</section>

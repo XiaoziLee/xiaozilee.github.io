@@ -390,6 +390,22 @@ dialog::backdrop{background:rgb(26 21 18 / .42);backdrop-filter:blur(4px)}
   .comments .comment-heading{flex-wrap:wrap}.comment-box{padding:15px}
 }
 
+.discussion-link,.github-thread .reply{display:inline-flex;align-items:center;gap:6px}
+.discussion-link{font-size:14px;color:var(--muted);white-space:nowrap}
+.entry>.discussion-link{margin-top:12px}
+.discussion-link:hover,.github-thread .all-comments{color:var(--link)}
+.github-thread .reply{padding:8px 14px;color:var(--panel);background:var(--ink);border-radius:9px;font-size:14px;font-weight:550}
+.github-thread .reply:hover{color:var(--panel);background:#b3451b}
+.github-thread .comment-status,.github-thread .all-comments{display:inline-block;margin:20px 0 0}
+.github-thread .comment-list a{overflow-wrap:anywhere}
+.github-thread .comment-list p{max-height:20em;overflow:auto}
+.github-thread .all-comments{font-size:14px}
+@media(max-width:560px){
+  .entry-meta:has(.discussion-link){flex-wrap:wrap;row-gap:10px}
+  .discussion-link{font-size:13px}
+  .github-thread .reply{font-size:13px;padding:9px 12px}
+}
+
 /* Article pagination */
 [data-catalog]{scroll-margin-top:18px}
 [data-catalog]:focus{outline:none}

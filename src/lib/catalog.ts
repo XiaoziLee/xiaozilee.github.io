@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import { z } from 'astro/zod';
 import descriptions from '../../_data/reading.yml?raw';
@@ -12,6 +13,14 @@ const metaSchema = z.object({
   description: z.string().optional(),
   untitled: z.boolean().default(false),
   math: z.boolean().default(false),
+  discussion: z.object({
+    number: z.number().int().positive(),
+    count: z.number().int().nonnegative(),
+    comments: z.array(z.object({
+      login: z.string(), owner: z.boolean(), created: z.string(),
+      body: z.string(), replies: z.number().int().nonnegative(),
+    })),
+  }).optional(),
   draft: z.boolean().default(false),
   published: z.boolean().default(true),
 });
@@ -53,6 +62,14 @@ function parseEntry(path: string, raw: string) {
 const source = import.meta.glob<string>(['../../_posts/*.md', '../../_notes/*.md'], {
   eager: true, query: '?raw', import: 'default',
 });
+const imported = '.content/discussions.json';
+if (existsSync(imported)) {
+  const posts = z.record(z.string(), z.string()).parse(JSON.parse(readFileSync(imported, 'utf8')));
+  for (const [name, raw] of Object.entries(posts)) {
+    if (!/^_(posts|notes)\/\d{4}-\d\d-\d\d-discussion-\d+\.md$/.test(name)) throw new Error('无效的公告文件名');
+    source['./' + name] = raw;
+  }
+}
 export const entries = Object.entries(source).flatMap(([path, raw]) => parseEntry(path, raw))
   .sort((a, b) => b.instant - a.instant ||
     (order.get(a.filename) ?? Infinity) - (order.get(b.filename) ?? Infinity) ||

@@ -13,4 +13,5 @@ const { entry } = Astro.props;
   </div>
   {!entry.untitled && <h3 class="note-title"><a href={entry.url}>{entry.title}</a></h3>}
   <div class="note-text" set:html={entry.html} />
+  {entry.discussion && <a class="discussion-link" href={entry.url + '#comments'}><Icon name="chat" />{entry.discussion.count} 条评论</a>}
 </article>

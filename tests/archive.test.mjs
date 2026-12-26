@@ -40,6 +40,20 @@ test('original permalinks, reading order, search and images', () => {
   }
 });
 
+test('public archive stays read-only and each new discussion has its own thread', () => {
+  for (const url of ['/', '/articles/', '/notes/', ...archive]) {
+    const html = page(url);
+    assert.doesNotMatch(html, /class="comments github-thread"|discussions\/new\?|href="\/(?:login|write)\/"/, url);
+  }
+  for (const { url } of search) {
+    const number = url.match(/-?discussion-(\d+)(?:\.html|\/)$/)?.[1];
+    if (!number) continue;
+    const html = page(url);
+    assert.match(html, /class="comments github-thread" id="comments"/);
+    assert.ok(html.includes('href="https://github.com/XiaoziLee/xiaozilee.github.io/discussions/' + number + '"'));
+  }
+});
+
 test('directory pages, initial page sizes and archive fallback', () => {
   for (const url of ['/', '/articles/', '/about/', '/notes/', '/login/', '/404.html']) {
     assert.match(page(url), /<!doctype html>/i);

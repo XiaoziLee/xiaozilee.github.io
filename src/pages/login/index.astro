@@ -1,6 +1,7 @@
 ---
 import { portal, site } from '../../lib/site';
-const destination = portal ? portal + '/login/' : '/';
+const destination = portal ? portal + '/login/' :
+  'https://github.com/XiaoziLee/xiaozilee.github.io/discussions/new?category=announcements';
 ---
 <!doctype html>
 <html lang="zh-CN">
@@ -10,5 +11,5 @@ const destination = portal ? portal + '/login/' : '/';
     <meta http-equiv="refresh" content={'0;url=' + destination} />
     <title>{site.title}</title>
   </head>
-  <body><a href={destination}>继续访问 {site.title}</a></body>
+  <body><a href={destination}>在 GitHub 上继续</a></body>
 </html>

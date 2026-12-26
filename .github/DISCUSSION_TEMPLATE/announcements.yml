@@ -1,0 +1,30 @@
+title: "碎碎念"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        发表后，正文会同步到 [XiaoziLee 的博客](https://xiaozilee.github.io/)。写长文时请替换上方标题。短记想省略标题，可以保留「碎碎念」。
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 内容类型
+      options:
+        - 碎碎念
+        - 文章
+      default: 0
+    validations:
+      required: true
+  - type: input
+    id: topics
+    attributes:
+      label: 话题
+      description: 可选。多个话题用空格分隔，文章按第一个话题归类。
+      placeholder: 读书 思考
+  - type: textarea
+    id: content
+    attributes:
+      label: 正文
+      description: 支持 Markdown 和图片。点击 Preview 查看排版，点击 Start discussion 公开发布。
+      placeholder: 想记下些什么？
+    validations:
+      required: true

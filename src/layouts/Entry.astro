@@ -1,5 +1,6 @@
 ---
 import Site from './Site.astro';
+import Discussion from '../components/Discussion.astro';
 import Comments from '../components/Comments.astro';
 import Icon from '../components/Icon.astro';
 import { type Entry, readings } from '../lib/catalog';
@@ -22,7 +23,8 @@ const copyLabel = thought ? '复制链接' : '复制文章链接';
     <div class="entry-meta">
       <time datetime={thought ? entry.datetime : date}>{date.replaceAll('-', '.')}{thought && '　' + entry.clock}</time>
       {!thought && <a class="topic" href={topicLink(topic)}>#{topic}</a>}
-      {portal !== null &&
+      {entry.discussion && <a href="#comments" class="discussion-link"><Icon name="chat" />{entry.discussion.count} 条评论</a>}
+      {!entry.discussion && portal !== null &&
         <span class="reader-stats" hidden><span title="同一标签页 30 分钟内只计一次阅读" data-views></span><a href="#comments" data-discuss>评论</a></span>}
       <button type="button" class="copy js-only" data-copy={url} title={copyLabel} aria-label={copyLabel}><Icon name="link" /></button>
     </div>
@@ -33,6 +35,6 @@ const copyLabel = thought ? '复制链接' : '复制文章链接';
         {newer && <a href={newer.url}><span>← 较新一篇</span>{newer.title}</a>}
         {older && <a class="older" href={older.url}><span>较早一篇 →</span>{older.title}</a>}
       </nav>}
-    {portal !== null && <Comments post={url} origin={portal} />}
+    {entry.discussion ? <Discussion thread={entry.discussion} /> : portal !== null && <Comments post={url} origin={portal} />}
   </article>
 </Site>

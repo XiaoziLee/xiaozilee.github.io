@@ -11,6 +11,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "sync": "node scripts/discussions.mjs",
     "test": "npm run check && npm run build && node --test tests/*.test.mjs"
   },
   "dependencies": {

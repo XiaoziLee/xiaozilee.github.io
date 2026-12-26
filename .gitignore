@@ -4,5 +4,6 @@ dist/
 .env
 .env.*
 .DS_Store
+/.content/
 /_posts/local/
 /_notes/local/
