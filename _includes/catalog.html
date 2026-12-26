@@ -1,6 +1,0 @@
-{% assign thoughts = site.notes | where: 'layout', 'thought' | sort: 'date' | reverse %}
-{% assign studies = site.notes | where: 'layout', 'single' %}
-{% assign readings = site.posts | concat: studies | sort: 'date' | reverse %}
-{% capture raw_topics %}{% for article in readings %}{% assign filename = article.path | split: '/' | last %}{{ article.topic | default: site.data.reading[filename].topic | default: '随笔' }}|{% endfor %}{% endcapture %}
-{% assign topics = raw_topics | split: '|' | uniq %}
-{% assign years = readings | group_by_exp: "article", "article.date | date: '%Y'" %}

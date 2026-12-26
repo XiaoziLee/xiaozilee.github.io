@@ -1,0 +1,14 @@
+---
+import { portal, site } from '../../lib/site';
+const destination = portal ? portal + '/login/' : '/';
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta http-equiv="refresh" content={'0;url=' + destination} />
+    <title>{site.title}</title>
+  </head>
+  <body><a href={destination}>继续访问 {site.title}</a></body>
+</html>

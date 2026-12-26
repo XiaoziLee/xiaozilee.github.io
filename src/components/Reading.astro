@@ -1,0 +1,16 @@
+---
+import type { Entry } from '../lib/catalog';
+import { topicLink } from '../lib/site';
+interface Props { entry: Entry; brief?: boolean }
+const { entry, brief } = Astro.props;
+---
+<article class:list={['reading', { brief }]} data-item data-topics={entry.topic}>
+  <time datetime={entry.date}>{(brief ? entry.date : entry.date.slice(5)).replaceAll('-', '.')}</time>
+  <div>
+    <h3><a href={entry.url}>{entry.title}</a></h3>
+    {!brief && <>
+      <p>{entry.summary}</p>
+      <a class="topic" href={topicLink(entry.topic)}>#{entry.topic}</a>
+    </>}
+  </div>
+</article>

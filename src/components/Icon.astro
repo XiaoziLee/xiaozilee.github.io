@@ -1,0 +1,6 @@
+---
+interface Props {
+  name: 'github' | 'rss' | 'search' | 'moon' | 'sun' | 'close' | 'arrow' | 'link' | 'chat' | 'pen';
+}
+---
+<svg class="icon" aria-hidden="true" focusable="false"><use href={'#i-' + Astro.props.name} /></svg>

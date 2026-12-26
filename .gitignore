@@ -1,9 +1,8 @@
-_site
-.sass-cache
-.jekyll-cache
-.jekyll-metadata
-vendor
+node_modules/
+.astro/
+dist/
+.env
+.env.*
 .DS_Store
-
-# Mac preview samples and private drafts
+/_posts/local/
 /_notes/local/

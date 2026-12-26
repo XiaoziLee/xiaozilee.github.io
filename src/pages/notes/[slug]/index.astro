@@ -1,0 +1,14 @@
+---
+import Entry from '../../../layouts/Entry.astro';
+import { entries, type Entry as Note } from '../../../lib/catalog';
+
+export function getStaticPaths() {
+  return entries.filter(entry => entry.isNote).map(entry => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+interface Props { entry: Note }
+---
+<Entry entry={Astro.props.entry} />

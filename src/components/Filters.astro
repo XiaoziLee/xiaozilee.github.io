@@ -1,0 +1,8 @@
+---
+interface Props { topics: string[] }
+const { topics } = Astro.props;
+---
+<div class="filters js-only" aria-label="按话题筛选">
+  <button type="button" data-filter="" aria-pressed="true">全部</button>
+  {topics.map(topic => <button type="button" data-filter={topic} aria-pressed="false">{topic}</button>)}
+</div>

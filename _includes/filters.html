@@ -1,4 +1,0 @@
-<div class="filters js-only" aria-label="按话题筛选">
-  <button type="button" data-filter="" aria-pressed="true">全部</button>
-  {% for topic_name in topics %}{% if topic_name != empty %}<button type="button" data-filter="{{ topic_name | escape }}" aria-pressed="false">{{ topic_name | escape }}</button>{% endif %}{% endfor %}
-</div>

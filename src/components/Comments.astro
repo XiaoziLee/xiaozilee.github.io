@@ -1,0 +1,25 @@
+---
+import Icon from './Icon.astro';
+interface Props { post: string; origin: string }
+const { post, origin } = Astro.props;
+---
+<section class="comments" id="comments" data-portal={origin} data-post={post} aria-labelledby="comment-title">
+  <div class="comment-heading">
+    <h2 id="comment-title">评论 <span data-count></span></h2>
+    <div class="signed-in" hidden><span data-account></span> <button type="button" data-logout>退出</button></div>
+  </div>
+  <div class="join" hidden>
+    <span>登录后即可参与讨论</span>
+    <form method="post" action={origin + '/auth/reader?post=' + encodeURIComponent(post)}>
+      <button type="submit"><Icon name="github" />使用 GitHub 登录</button>
+    </form>
+  </div>
+  <form class="comment-box" hidden>
+    <textarea aria-label="评论内容" placeholder="写下你的想法…" maxlength="1200" rows="3" required></textarea>
+    <div><span>评论将以你的 GitHub 用户名公开显示</span><button type="submit">发送评论</button></div>
+  </form>
+  <p class="comment-status" role="status"></p>
+  <ol class="comment-list"></ol>
+  <button type="button" class="load-more" hidden>查看更早的评论 ↓</button>
+</section>
+<script is:inline defer src="/assets/blog/community.js"></script>

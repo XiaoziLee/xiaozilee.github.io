@@ -1,0 +1,14 @@
+---
+import Entry from '../../../../layouts/Entry.astro';
+import { entries, type Entry as Post } from '../../../../lib/catalog';
+
+export function getStaticPaths() {
+  return entries.filter(entry => !entry.isNote).map(entry => {
+    const [year, month, day] = entry.date.split('-');
+    return { params: { year, month, day, slug: entry.slug }, props: { entry } };
+  });
+}
+
+interface Props { entry: Post }
+---
+<Entry entry={Astro.props.entry} />

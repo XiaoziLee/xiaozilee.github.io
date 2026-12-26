@@ -1,4 +1,0 @@
-main:
-  - { key: home,     title: 首页,   url: / }
-  - { key: notes,    title: 碎碎念, url: /notes/ }
-  - { key: articles, title: 文章,   url: /articles/ }

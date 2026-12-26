@@ -1,0 +1,10 @@
+---
+import Site from '../../layouts/Site.astro';
+import { site } from '../../lib/site';
+---
+<Site path="/about/" title="关于我">
+  <div class="narrow page">
+    <h1>{site.title}</h1>
+    <p class="lead"><a href="/articles/">阅读文章和学习笔记 →</a></p>
+  </div>
+</Site>

@@ -1,0 +1,49 @@
+---
+import Site from '../layouts/Site.astro';
+import Connect from '../components/Connect.astro';
+import Icon from '../components/Icon.astro';
+import Note from '../components/Note.astro';
+import Readings from '../components/Readings.astro';
+import { readings, thoughts, topics, years } from '../lib/catalog';
+import { site, topicLink } from '../lib/site';
+---
+<Site section="home" path="/">
+  <section class="hero">
+    <div>
+      <h1>你好，我是 <span>{site.title}<svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 210 12"><path d="M3.5 9C41 3 147 0 205.5 7M118 5c17-1 64 0 78 4" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" /></svg></span></h1>
+      <p>偶尔写点长文，随手记下 AI 时代的碎碎念。</p>
+      <Connect />
+    </div>
+    <img class="hero-art" width="1752" height="897" fetchpriority="high" src="/assets/blog/desk.webp" alt="黑猫坐在电脑旁看纸飞机" />
+  </section>
+  <div class="home-grid">
+    <div class="stream">
+      {thoughts.length > 0 && <section>
+        <div class="section-line">
+          <h2><Icon name="chat" />碎碎念</h2>
+          <a class="more" href="/notes/" aria-label="查看全部碎碎念">查看全部 <Icon name="arrow" /></a>
+        </div>
+        <div class="timeline">{thoughts.slice(0, 3).map(entry => <Note entry={entry} />)}</div>
+      </section>}
+      <section class="latest" id="recent" data-catalog="home" tabindex="-1">
+        <div class="section-line">
+          <h2><Icon name="pen" />最近文章</h2>
+          <a class="more" href="/articles/" aria-label="查看全部最近文章">查看全部 <Icon name="arrow" /></a>
+        </div>
+        <Readings brief />
+      </section>
+    </div>
+    <aside class="browse">
+      <section>
+        <h2>按主题</h2>
+        {topics.map(topic =>
+          <a href={topicLink(topic)}>{topic}<span>{readings.filter(entry => entry.topic === topic).length}</span></a>)}
+      </section>
+      <section>
+        <h2>按年份</h2>
+        {years.map(year =>
+          <a href={'/articles/?year=' + year}>{year}<span>{readings.filter(entry => entry.date.startsWith(year)).length}</span></a>)}
+      </section>
+    </aside>
+  </div>
+</Site>

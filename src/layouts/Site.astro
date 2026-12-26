@@ -1,0 +1,83 @@
+---
+import Symbols from '../components/Symbols.astro';
+import Icon from '../components/Icon.astro';
+import Connect from '../components/Connect.astro';
+import { thoughts } from '../lib/catalog';
+import { absolute, site, stylesheet } from '../lib/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  path: string;
+  section?: 'home' | 'articles' | 'notes';
+  math?: boolean;
+}
+const { title, description = site.description, path, section, math } = Astro.props;
+const canonical = absolute(path);
+const navigation = [
+  { key: 'home', title: '首页', url: '/' },
+  ...(thoughts.length ? [{ key: 'notes', title: '碎碎念', url: '/notes/' }] : []),
+  { key: 'articles', title: '文章', url: '/articles/' },
+];
+const year = new Intl.DateTimeFormat('en', { timeZone: 'Asia/Shanghai', year: 'numeric' }).format();
+---
+<!doctype html>
+<html lang="zh-CN" id="top">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="blog-id" content="xiaozilee" />
+    <title>{title ? title + ' · ' + site.title : site.title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title || site.title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={absolute('/assets/blog/desk.webp')} />
+    <link rel="alternate" type="application/rss+xml" href="/feed.xml" title={site.title} />
+    <link rel="icon" type="image/svg+xml" href="/assets/blog/cat.svg" />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      try { if (localStorage.getItem('lee-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}
+    </script>
+    <link rel="stylesheet" href={stylesheet} />
+    {math && <>
+      <script is:inline defer src="/assets/blog/math/katex.min.js"></script>
+      <script is:inline defer src="/assets/blog/math/auto-render.min.js"></script>
+    </>}
+    <script is:inline defer src="/assets/blog/site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">跳到正文</a>
+    <Symbols />
+    <header class="top wrap">
+      <a class="brand" href="/" aria-label={site.title + ' 首页'}><img src="/assets/blog/cat.svg" width="38" height="36" alt="" />{site.title}</a>
+      <nav class="navigation" aria-label="主导航">
+        {navigation.map(item => <a href={item.url} aria-current={item.key === section ? 'page' : undefined}>{item.title}</a>)}
+      </nav>
+      <div class="tools js-only">
+        <button type="button" data-open-search title="搜索（⌘ K 或 Ctrl K）" aria-label="站内搜索" aria-haspopup="dialog"><Icon name="search" /></button>
+        <button type="button" data-theme-toggle title="切换深浅色" aria-label="切换深浅色"><Icon name="moon" /><Icon name="sun" /></button>
+      </div>
+    </header>
+    <main class="wrap" id="main" tabindex="-1"><slot /></main>
+    <footer class="wrap footer">
+      <span>© {year} {site.title}</span>
+      <a class="back-top" href="#top">回到顶部 ↑</a>
+      <Connect />
+    </footer>
+    <dialog id="search" aria-label="搜索本站" data-index="/search.json">
+      <div class="search-line">
+        <Icon name="search" />
+        <input aria-label="搜索关键词" type="search" placeholder="搜索文章和笔记" autocomplete="off" autofocus />
+        <button type="button" data-dismiss aria-label="关闭搜索"><Icon name="close" /></button>
+      </div>
+      <div class="search-state" role="status"></div><div class="hits"></div>
+    </dialog>
+    <dialog id="viewer" aria-label="查看大图">
+      <button type="button" aria-label="关闭大图" data-dismiss><Icon name="close" /></button>
+      <img alt="" />
+    </dialog>
+    <div class="toast" role="status"></div>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+---
+import type { Entry } from '../lib/catalog';
+import { noteLink } from '../lib/site';
+import Icon from './Icon.astro';
+interface Props { entry: Entry }
+const { entry } = Astro.props;
+---
+<article class="entry" data-item data-topics={entry.tags.join('|')}>
+  <div class="entry-meta">
+    <a class="stamp" href={entry.url} title={entry.title}><time datetime={entry.datetime}>{entry.date.replaceAll('-', '.')} <span>{entry.clock}</span></time></a>
+    <div class="hashtags">{entry.tags.map(tag => <a href={noteLink(tag)}>#{tag}</a>)}</div>
+    <button type="button" class="copy js-only" data-copy={entry.url} title="复制这条碎碎念的链接" aria-label="复制这条碎碎念的链接"><Icon name="link" /></button>
+  </div>
+  {!entry.untitled && <h3 class="note-title"><a href={entry.url}>{entry.title}</a></h3>}
+  <div class="note-text" set:html={entry.html} />
+</article>

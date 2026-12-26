@@ -1,0 +1,19 @@
+---
+import Site from '../../layouts/Site.astro';
+import Filters from '../../components/Filters.astro';
+import Readings from '../../components/Readings.astro';
+import { readings, topics, years } from '../../lib/catalog';
+---
+<Site path="/articles/" title="文章" section="articles" description="联邦学习论文精读、机器学习与计算机视觉笔记，按年份归档。">
+  <div class="narrow page archive" data-catalog="archive" tabindex="-1">
+    <div class="archive-title">
+      <h1>文章 <span data-total>{readings.length} 篇</span></h1>
+      <select class="js-only" data-year aria-label="按年份筛选">
+        <option value="">全部年份</option>
+        {years.map(year => <option value={year}>{year}</option>)}
+      </select>
+    </div>
+    <Filters topics={topics} />
+    <Readings />
+  </div>
+</Site>

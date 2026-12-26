@@ -1,0 +1,35 @@
+---
+import { readings, years } from '../lib/catalog';
+import { site } from '../lib/site';
+import Reading from './Reading.astro';
+
+interface Props { brief?: boolean }
+const { brief } = Astro.props;
+const first = readings.slice(0, site.pageSize);
+const groups = years.map(year => ({ year, rows: first.filter(entry => entry.date.startsWith(year)) }));
+const pageCount = Math.ceil(readings.length / site.pageSize);
+const rest = Array.from({ length: pageCount - 1 }, (_, i) =>
+  readings.slice((i + 1) * site.pageSize, (i + 2) * site.pageSize));
+---
+<div data-results>
+  {brief ? first.map(entry => <Reading entry={entry} brief />) :
+    groups.filter(group => group.rows.length).map(({ year, rows }) =>
+      <section class="year" id={'year-' + year}>
+        <h2>{year}</h2>
+        {rows.map(entry => <Reading entry={entry} />)}
+      </section>
+    )}
+</div>
+<div class="pagination js-only" data-size={site.pageSize} data-total-count={readings.length} data-source="/readings.json">
+  <p role="status" class="page-status"></p>
+  <nav aria-label="文章分页" hidden></nav>
+</div>
+<script is:inline src="/assets/blog/pagination.js" defer></script>
+{!brief && <noscript>
+  {rest.map((rows, i) =>
+    <details class="more-readings">
+      <summary>第 {i + 2} 页</summary>
+      {rows.map(entry => <p><a href={entry.url}>{entry.title}</a></p>)}
+    </details>
+  )}
+</noscript>}

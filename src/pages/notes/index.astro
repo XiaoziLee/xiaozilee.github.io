@@ -1,0 +1,20 @@
+---
+import Site from '../../layouts/Site.astro';
+import Filters from '../../components/Filters.astro';
+import Note from '../../components/Note.astro';
+import Reading from '../../components/Reading.astro';
+import { studies, thoughts } from '../../lib/catalog';
+const topics = [...new Set(thoughts.flatMap(entry => entry.tags))];
+---
+<Site path="/notes/" title="笔记" section="notes">
+  <div class="narrow page">
+    {thoughts.length > 0 ? <>
+      <h1>碎碎念</h1>
+      {topics.length > 0 && <Filters topics={topics} />}
+      <div class="timeline">{thoughts.map(entry => <Note entry={entry} />)}</div>
+    </> : <>
+      <h1>学习笔记</h1>
+      {studies.map(entry => <Reading entry={entry} brief />)}
+    </>}
+  </div>
+</Site>

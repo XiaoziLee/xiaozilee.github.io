@@ -1,0 +1,38 @@
+---
+import Site from './Site.astro';
+import Comments from '../components/Comments.astro';
+import Icon from '../components/Icon.astro';
+import { type Entry, readings } from '../lib/catalog';
+import { noteLink, topicLink, portal } from '../lib/site';
+
+interface Props { entry: Entry }
+const { entry } = Astro.props;
+const { thought, title, date, topic, url, math } = entry;
+const index = readings.findIndex(item => item.url === url);
+const newer = readings[index - 1];
+const older = readings[index + 1];
+const copyLabel = thought ? '复制链接' : '复制文章链接';
+---
+<Site path={url} title={title} description={entry.summary} section={thought ? 'notes' : 'articles'} math={math}>
+  <article class="narrow page solo">
+    {thought ?
+      <a class="back" href="/notes/">← 全部碎碎念</a> :
+      <a class="back" data-back-to-list href="/articles/">← 全部文章</a>}
+    {(!thought || !entry.untitled) && <h1>{title}</h1>}
+    <div class="entry-meta">
+      <time datetime={thought ? entry.datetime : date}>{date.replaceAll('-', '.')}{thought && '　' + entry.clock}</time>
+      {!thought && <a class="topic" href={topicLink(topic)}>#{topic}</a>}
+      {portal !== null &&
+        <span class="reader-stats" hidden><span title="同一标签页 30 分钟内只计一次阅读" data-views></span><a href="#comments" data-discuss>评论</a></span>}
+      <button type="button" class="copy js-only" data-copy={url} title={copyLabel} aria-label={copyLabel}><Icon name="link" /></button>
+    </div>
+    <div class="prose" data-math={math || undefined} set:html={entry.html} />
+    {thought ?
+      <div class="hashtags">{entry.tags.map(tag => <a href={noteLink(tag)}>#{tag}</a>)}</div> :
+      <nav class="neighbors" aria-label="其他文章">
+        {newer && <a href={newer.url}><span>← 较新一篇</span>{newer.title}</a>}
+        {older && <a class="older" href={older.url}><span>较早一篇 →</span>{older.title}</a>}
+      </nav>}
+    {portal !== null && <Comments post={url} origin={portal} />}
+  </article>
+</Site>
