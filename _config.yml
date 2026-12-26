@@ -1,11 +1,28 @@
-title: XiaoZiLee's Blog
-baseurl: "" # the subpath of your site, e.g. /blog
-url: "xiaozilee.github.io" # the base hostname & protocol for your site, e.g. http://example.com
-remote_theme: mmistakes/minimal-mistakes
-logo: /assets/images/logo.jpg
-plugins:
-  - jekyll-include-cache
+title: XiaoziLee
+description: XiaoziLee 的个人文章和碎碎念。
+lang: zh-CN
+timezone: Asia/Shanghai
+baseurl: ""
+url: "https://xiaozilee.github.io"
+github_url: "https://github.com/XiaoziLee"
+theme: null
 collections:
   notes:
     output: true
     permalink: /:collection/:name/
+defaults:
+  - scope:
+      path: ""
+      type: notes
+    values:
+      layout: thought
+      section: notes
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: single
+      section: articles
+exclude: [README.md, Gemfile, Gemfile.lock, vendor, node_modules, scripts, _notes/local, _posts/local]
+# Set the HTTPS service origin only after deploying the private portal.
+portal_origin: ""

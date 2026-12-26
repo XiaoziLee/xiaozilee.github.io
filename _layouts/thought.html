@@ -1,0 +1,14 @@
+---
+layout: default
+---
+<article class="narrow page solo">
+  <a class="back" href="{{ '/notes/' | relative_url }}">← 全部碎碎念</a>
+  {% unless page.untitled %}<h1>{{ page.title | escape }}</h1>{% endunless %}
+  <div class="entry-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y.%m.%d　%H:%M' }}</time>
+    {% include metrics.html %}
+    <button type="button" class="copy js-only" data-copy="{{ page.url | relative_url }}" title="复制链接" aria-label="复制链接">{% include icon.html name="link" %}</button>
+  </div>
+  <div class="prose">{{ content }}</div>
+  <div class="hashtags">{% for tag in page.tags %}<a href="{{ '/notes/' | relative_url }}?topic={{ tag | url_encode }}">#{{ tag | escape }}</a>{% endfor %}</div>
+  {% include feedback.html %}
+</article>

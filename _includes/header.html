@@ -1,0 +1,13 @@
+<header class="top wrap">
+  <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} 首页"><img src="{{ '/assets/blog/cat.svg' | relative_url }}" width="38" height="36" alt="">{{ site.title }}</a>
+  <nav class="navigation" aria-label="主导航">
+    {% for item in site.data.navigation.main %}
+      {% if item.key == "notes" and has_thoughts == 0 %}{% continue %}{% endif %}
+      <a href="{{ item.url | relative_url }}"{% if item.key == current %} aria-current="page"{% endif %}>{{ item.title }}</a>
+    {% endfor %}
+  </nav>
+  <div class="tools js-only">
+    <button type="button" data-open-search title="搜索（⌘ K 或 Ctrl K）" aria-label="站内搜索" aria-haspopup="dialog">{% include icon.html name="search" %}</button>
+    <button type="button" data-theme-toggle title="切换深浅色" aria-label="切换深浅色">{% include icon.html name="moon" %}{% include icon.html name="sun" %}</button>
+  </div>
+</header>

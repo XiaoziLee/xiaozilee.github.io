@@ -1,5 +1,4 @@
 main:
-  - title: "Group meeting"
-    url: /
-  - title: "Notes"
-    url: /notes/
+  - { key: home,     title: 首页,   url: / }
+  - { key: notes,    title: 碎碎念, url: /notes/ }
+  - { key: articles, title: 文章,   url: /articles/ }

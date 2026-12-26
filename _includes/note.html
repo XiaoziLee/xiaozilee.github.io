@@ -1,0 +1,10 @@
+{% assign note = include.entry %}
+<article class="entry" data-item data-topics="{{ note.tags | join: '|' | escape }}">
+  <div class="entry-meta">
+    <a class="stamp" href="{{ note.url | relative_url }}" title="{{ note.title | escape }}"><time datetime="{{ note.date | date_to_xmlschema }}">{{ note.date | date: '%Y.%m.%d' }} <span>{{ note.date | date: '%H:%M' }}</span></time></a>
+    <div class="hashtags">{% for tag in note.tags %}<a href="{{ '/notes/' | relative_url }}?topic={{ tag | url_encode }}">#{{ tag | escape }}</a>{% endfor %}</div>
+    <button type="button" class="copy js-only" data-copy="{{ note.url | relative_url }}" title="复制这条碎碎念的链接" aria-label="复制这条碎碎念的链接">{% include icon.html name="link" %}</button>
+  </div>
+  {% unless note.untitled %}<h3 class="note-title"><a href="{{ note.url | relative_url }}">{{ note.title | escape }}</a></h3>{% endunless %}
+  <div class="note-text">{{ note.content }}</div>
+</article>

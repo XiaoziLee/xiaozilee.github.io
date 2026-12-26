@@ -1,0 +1,18 @@
+---
+layout: default
+section: articles
+title: 文章
+permalink: /articles/
+description: 联邦学习论文精读、机器学习与计算机视觉笔记，按年份归档。
+---
+{% include catalog.html %}
+<div class="narrow page">
+  <h1>文章</h1>
+  {% include filters.html %}
+  {% for year in years %}
+  <section class="year" id="year-{{ year.name }}">
+    <h2>{{ year.name }}</h2>
+    {% for entry in year.items %}{% include reading.html entry=entry %}{% endfor %}
+  </section>
+  {% endfor %}
+</div>

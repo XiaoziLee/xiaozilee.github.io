@@ -1,0 +1,11 @@
+---
+permalink: /login/
+layout: null
+---
+{% assign destination = '/' %}
+{% if site.portal_origin and site.portal_origin != '' and site.portal_origin != 'self' %}{% assign destination = site.portal_origin | append: '/login/' %}{% endif %}
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta http-equiv="refresh" content="0;url={{ destination | escape }}"><title>XiaoziLee</title></head>
+<body><a href="{{ destination | escape }}">继续访问 XiaoziLee</a></body></html>
